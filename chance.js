@@ -727,7 +727,7 @@
         var val;
         for (var weightIndex = 0; weightIndex < weights.length; ++weightIndex) {
             val = weights[weightIndex];
-            if (isNaN(val)) {
+            if (Number.isNaN(val)) {
                 throw new RangeError("Chance: All weights must be numbers");
             }
 
