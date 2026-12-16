@@ -2540,7 +2540,7 @@ options,
         var number = this.natural({min: 1, max: 99999999});
         var arr = this.pad(number, 8).split('');
         for (var i = 0; i < arr.length; i++) {
-            arr[i] = parseInt(arr[i]);
+            arr[i] = Number.parseInt(arr[i]);
         }
 
         var controlNumber = (8 * arr[0] + 9 * arr[1] + 2 * arr[2] + 3 * arr[3] + 4 * arr[4] + 5 * arr[5] + 6 * arr[6] + 7 * arr[7]) % 11;
