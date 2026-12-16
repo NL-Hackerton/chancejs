@@ -2510,7 +2510,7 @@ options,
         var number = this.natural({min: 1, max: 9999999999});
         var arr = this.pad(number, 10).split('');
         for (var i = 0; i < arr.length; i++) {
-            arr[i] = parseInt(arr[i]);
+            arr[i] = Number.parseInt(arr[i]);
         }
 
         var controlNumber = (1 * arr[0] + 3 * arr[1] + 7 * arr[2] + 9 * arr[3] + 1 * arr[4] + 3 * arr[5] + 7 * arr[6] + 9 * arr[7] + 1 * arr[8] + 3 * arr[9]) % 10;
