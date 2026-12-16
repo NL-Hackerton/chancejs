@@ -1072,7 +1072,7 @@
             thisDigit=parseInt(thisDigit[0]) + parseInt(thisDigit[1]);
             y=y+thisDigit;
         }
-        x=x+(10-parseInt(y.toString().slice(-1))).toString().slice(-1);
+        x=x+(10-Number.parseInt(y.toString().slice(-1))).toString().slice(-1);
         return x;
     };
 
