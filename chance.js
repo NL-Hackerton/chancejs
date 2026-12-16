@@ -1069,7 +1069,7 @@
         for (var i=0;i<x.length;i++){
             var thisDigit=  x[i] *  (i/2===Number.parseInt(i/2) ? 1 : 2);
             thisDigit=this.pad(thisDigit,2).toString();
-            thisDigit=parseInt(thisDigit[0]) + parseInt(thisDigit[1]);
+            thisDigit=Number.parseInt(thisDigit[0]) + Number.parseInt(thisDigit[1]);
             y=y+thisDigit;
         }
         x=x+(10-Number.parseInt(y.toString().slice(-1))).toString().slice(-1);
