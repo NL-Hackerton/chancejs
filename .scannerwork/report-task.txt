@@ -1,0 +1,6 @@
+organization=nightshift-crew
+projectKey=nightshift-crew_chancejs
+serverUrl=https://sonarcloud.io
+dashboardUrl=https://sonarcloud.io/dashboard?id=nightshift-crew_chancejs&pullRequest=1
+ceTaskId=AaKA5fXmximujXHc56FG
+ceTaskUrl=https://sonarcloud.io/api/ce/task?id=AaKA5fXmximujXHc56FG
