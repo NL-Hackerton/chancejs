@@ -2501,7 +2501,7 @@ options,
             };
 
         cf = cf.concat(name_generator(last, true), name_generator(first), date_generator(birthday, gender, this), city.toUpperCase().split("")).join("");
-        cf += checkdigit_generator(cf.toUpperCase(), this);
+        cf += checkdigit_generator(cf.toUpperCase());
 
         return cf.toUpperCase();
     };
