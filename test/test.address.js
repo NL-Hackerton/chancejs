@@ -238,6 +238,15 @@ test('geohash() will accept a length and obey it', t => {
     })
 })
 
+// chance.geojson()
+test('geojson() looks right', t => {
+    _.times(1000, () => {
+        let geojson = chance.geojson()
+        t.true(_.isString(geojson))
+        t.is(geojson.split(',').length, 3)
+    })
+})
+
 // chance.latitude()
 test('latitude() looks right', t => {
     t.is(typeof chance.latitude(), 'number')
@@ -551,6 +560,14 @@ test('phone() with br country, formatted and mobile option apply the correct mas
         mobile: true,
         formatted: true
     })))
+})
+
+test('phone() with za country works unformatted', t => {
+    _.times(1000, () => {
+        let phone = chance.phone({ country: 'za', formatted: false })
+        t.true(_.isString(phone))
+        t.true(/^0[1-5]\d{8}$/.test(phone))
+    })
 })
 
 // chance.postal()
