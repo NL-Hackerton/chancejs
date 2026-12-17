@@ -261,7 +261,7 @@
         num = this.integer({min: options.min * fixed, max: options.max * fixed});
         var num_fixed = (num / fixed).toFixed(options.fixed);
 
-        return parseFloat(num_fixed);
+        return Number.parseFloat(num_fixed);
     };
 
     /**
