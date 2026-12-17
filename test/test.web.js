@@ -471,6 +471,10 @@ test('md5() should create a hex-encoded HMAC-MD5 hash of a UTF-8 value and key',
     t.is(chance.md5({ str: '日本', key: '日本' }), 'c78b8c7357926981cc04740bd3e9d015')
 })
 
+test('md5() should create a hex-encoded HMAC-MD5 hash with a key longer than 64 bytes', t => {
+    t.is(chance.md5({ str: 'value', key: 'a'.repeat(65) }), 'f2e71e3c7497067a8e62db802307b48c')
+})
+
 test('md5() should create a raw MD5 hash of an ASCII value', t => {
     t.is(chance.md5({ str: 'value', key: null, raw: true }), ' c\xc1`\x8dn\x0b\xaf\x80$\x9cB\xe2\xbeX\x04')
 })
