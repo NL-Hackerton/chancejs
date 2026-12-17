@@ -570,6 +570,14 @@ test('phone() with za country works unformatted', t => {
     })
 })
 
+test('phone() with za country and mobile option works unformatted', t => {
+    _.times(1000, () => {
+        let phone = chance.phone({ country: 'za', mobile: true, formatted: false })
+        t.true(_.isString(phone))
+        t.true(/^(06\d{7,8}|07\d{8}|08[0-5]\d{7})$/.test(phone))
+    })
+})
+
 // chance.postal()
 test('postal() returns a valid basic postal code', t => {
     _.times(1000, () => {

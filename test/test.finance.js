@@ -171,6 +171,37 @@ test('exp() returs a valid credit card expiration (in a future date)', t => {
     })
 })
 
+test('exp() returns a valid expiration when the year matches the current year', t => {
+    const OriginalDate = Date
+    const currentYear = new OriginalDate().getFullYear()
+    class MockDate extends OriginalDate {
+        constructor(...args) {
+            if (args.length === 0) {
+                super(currentYear, 0, 15)
+            } else {
+                super(...args)
+            }
+        }
+    }
+    global.Date = MockDate
+    try {
+        _.times(1000, () => {
+            let exp = chance.exp({ raw: true })
+            let expMonth = parseInt(exp.month, 10)
+            let expYear = parseInt(exp.year, 10)
+
+            t.true(expYear >= currentYear)
+            t.true(expMonth >= 1)
+            t.true(expMonth <= 12)
+            if (expYear === currentYear) {
+                t.true(expMonth > 1)
+            }
+        })
+    } finally {
+        global.Date = OriginalDate
+    }
+})
+
 // chance.exp_month()
 test('exp_month() returns a numeric month with leading 0', t => {
     _.times(1000, () => {
@@ -203,6 +234,30 @@ test('exp_month() will return a future month if requested', t => {
             t.true(expMonth <= 12)
         }
     })
+})
+
+test('exp_month() will return a future month when the current month is not December', t => {
+    const OriginalDate = Date
+    const currentYear = new OriginalDate().getFullYear()
+    class MockDate extends OriginalDate {
+        constructor(...args) {
+            if (args.length === 0) {
+                super(currentYear, 0, 15)
+            } else {
+                super(...args)
+            }
+        }
+    }
+    global.Date = MockDate
+    try {
+        _.times(1000, () => {
+            let expMonth = parseInt(chance.exp_month({ future: true }), 10)
+            t.true(expMonth > 1)
+            t.true(expMonth <= 12)
+        })
+    } finally {
+        global.Date = OriginalDate
+    }
 })
 
 // chance.luhn_check()
