@@ -1092,7 +1092,7 @@
                 if(pos !== -1) {
                     character = pos === 0 ? 0 : pos + 9;
                 } else {
-                    character = parseInt(character, 10);
+                    character = Number.parseInt(character, 10);
                 }
                 character *= multipliers[idx % multipliers.length];
                 runningTotal += character;
