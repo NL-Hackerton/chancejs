@@ -32,6 +32,11 @@ test('avatar() can take and respect a protocol', t => {
     })
 })
 
+test('avatar() returns null for non-object options', t => {
+    t.is(chance.avatar(123), null)
+    t.is(chance.avatar(true), null)
+})
+
 test('avatar() can take and respect email', t => {
     _.times(1000, () => {
         let avatar = chance.avatar({ email: chance.email() })
