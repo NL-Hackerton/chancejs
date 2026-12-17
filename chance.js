@@ -2130,7 +2130,7 @@ options,
             }
 
             options = initOptions(options, {
-                year: parseInt(this.year(), 10),
+                year: Number.parseInt(this.year(), 10),
                 // Necessary to subtract 1 because Date() 0-indexes month but not day or year
                 // for some reason.
                 month: m.numeric - 1,
