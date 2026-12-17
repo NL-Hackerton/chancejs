@@ -37,6 +37,10 @@ test('avatar() returns null for non-object options', t => {
     t.is(chance.avatar(true), null)
 })
 
+test('avatar() returns null for options with an Array constructor', t => {
+    t.is(chance.avatar({ constructor: 'Array' }), null)
+})
+
 test('avatar() can take and respect email', t => {
     _.times(1000, () => {
         let avatar = chance.avatar({ email: chance.email() })
@@ -144,6 +148,12 @@ test('color() returns what looks like a hex color', t => {
         t.is(color.length, 7)
         t.true(/#[a-z0-9]+/m.test(color))
     })
+})
+
+test('color() returns a hex color when default options cannot be applied', t => {
+    let color = chance.color(Object.freeze({ format: 'hex' }))
+    t.true(_.isString(color))
+    t.true(/^#[a-z0-9]+$/m.test(color))
 })
 
 test('color() returns what looks like a gray scale hex color', t => {
