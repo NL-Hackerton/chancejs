@@ -102,7 +102,8 @@
     /**
      * Encode the input string with Base64.
      */
-    var base64 = function() {
+    // eslint-disable-next-line no-unused-vars
+    var base64 = function(input) {
         throw new Error('No Base64 encoder available.');
     };
 
