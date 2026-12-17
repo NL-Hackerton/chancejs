@@ -2209,7 +2209,7 @@ options,
     };
 
     Chance.prototype.timestamp = function () {
-        return this.natural({min: 1, max: parseInt(new Date().getTime() / 1000, 10)});
+        return this.natural({min: 1, max: Number.parseInt(new Date().getTime() / 1000, 10)});
     };
 
     Chance.prototype.weekday = function (options) {
