@@ -28,6 +28,23 @@ function withoutGlobals(names, fn) {
     }
 }
 
+function withoutObjectKeys(fn) {
+    const keys = Object.keys
+    delete Object.keys
+    const cached = require.cache[chancePath]
+    delete require.cache[chancePath]
+    try {
+        return fn(require(chancePath))
+    } finally {
+        Object.keys = keys
+        if (cached) {
+            require.cache[chancePath] = cached
+        } else {
+            delete require.cache[chancePath]
+        }
+    }
+}
+
 // chance.buffer()
 test.serial('buffer() throws UnsupportedError when Buffer is unavailable', t => {
     withoutGlobals(['Buffer'], () => {
@@ -66,5 +83,17 @@ test.serial('wp8_anid2() throws when no base64 encoder is available', t => {
         }
         t.truthy(error)
         t.is(error.message, 'No Base64 encoder available.')
+    })
+})
+
+// chance.set()/get()
+test.serial('set() and get() work when Object.keys is unavailable', t => {
+    withoutObjectKeys((FreshChance) => {
+        const fresh = new FreshChance()
+        fresh.set('customKey', { a: 1 })
+        t.deepEqual(fresh.get('customKey'), { a: 1 })
+        fresh.set({ mergedKey: { b: 2 } })
+        t.deepEqual(fresh.get('mergedKey'), { b: 2 })
+        t.is(typeof fresh.first(), 'string')
     })
 })

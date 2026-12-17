@@ -446,6 +446,19 @@ test('md5() should create a hex-encoded MD5 hash of an ASCII value when passed a
     t.is(chance.md5({ str: 'value' }), '2063c1608d6e0baf80249c42e2be5804')
 })
 
+test('md5() should return null when passed a non-object, non-string value', t => {
+    t.is(chance.md5(42), null)
+})
+
+test('md5() should return null for options with an Array constructor', t => {
+    t.is(chance.md5({ constructor: 'Array' }), null)
+})
+
+test('md5() should throw when no string is provided', t => {
+    const fn = () => chance.md5({})
+    t.throws(fn, 'A parameter is required to return an md5 hash.')
+})
+
 test('md5() should create a hex-encoded MD5 hash of a UTF-8 value', t => {
     t.is(chance.md5('日本'), '4dbed2e657457884e67137d3514119b3')
 })
