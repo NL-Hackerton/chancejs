@@ -28,6 +28,32 @@ function withoutGlobals(names, fn) {
     }
 }
 
+function withGlobals(values, fn) {
+    const descriptors = {}
+    Object.keys(values).forEach((name) => {
+        descriptors[name] = Object.getOwnPropertyDescriptor(global, name)
+        global[name] = values[name]
+    })
+    const cached = require.cache[chancePath]
+    delete require.cache[chancePath]
+    try {
+        return fn(require(chancePath))
+    } finally {
+        if (cached) {
+            require.cache[chancePath] = cached
+        } else {
+            delete require.cache[chancePath]
+        }
+        Object.keys(values).forEach((name) => {
+            if (descriptors[name]) {
+                Object.defineProperty(global, name, descriptors[name])
+            } else {
+                delete global[name]
+            }
+        })
+    }
+}
+
 function withoutObjectKeys(fn) {
     const keys = Object.keys
     delete Object.keys
@@ -95,5 +121,36 @@ test.serial('set() and get() work when Object.keys is unavailable', t => {
         fresh.set({ mergedKey: { b: 2 } })
         t.deepEqual(fresh.get('mergedKey'), { b: 2 })
         t.is(typeof fresh.first(), 'string')
+    })
+})
+
+// module registration
+
+test.serial('registers as an AMD module when define.amd is available', t => {
+    let deps
+    let factory
+    const defineFn = (moduleDeps, moduleFactory) => {
+        deps = moduleDeps
+        factory = moduleFactory
+    }
+    defineFn.amd = true
+    withGlobals({ define: defineFn }, (FreshChance) => {
+        t.deepEqual(deps, [])
+        t.is(factory(), FreshChance)
+    })
+})
+
+test.serial('defines Chance on self when importScripts is available for workers', t => {
+    const workerSelf = {}
+    withGlobals({ importScripts: () => {}, self: workerSelf }, (FreshChance) => {
+        t.is(workerSelf.Chance, FreshChance)
+    })
+})
+
+test.serial('defines Chance and chance on window when document is available', t => {
+    const win = { document: {} }
+    withGlobals({ window: win }, (FreshChance) => {
+        t.is(win.Chance, FreshChance)
+        t.true(win.chance instanceof FreshChance)
     })
 })
