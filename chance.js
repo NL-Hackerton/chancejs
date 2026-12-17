@@ -2374,7 +2374,7 @@ options,
         if (options.future && (curMonth !== 12)) {
             do {
                 month = this.month({raw: true}).numeric;
-                month_int = parseInt(month, 10);
+                month_int = Number.parseInt(month, 10);
             } while (month_int <= curMonth);
         } else {
             month = this.month({raw: true}).numeric;
