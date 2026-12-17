@@ -421,6 +421,22 @@ test('prime() returns a number', t => {
     t.is(typeof chance.prime(), 'number')
 })
 
+test('is_prime() returns false for numbers less than two and non-integers', t => {
+    t.false(chance.is_prime(1))
+    t.false(chance.is_prime(0))
+    t.false(chance.is_prime(-7))
+    t.false(chance.is_prime(4.5))
+})
+
+test('is_prime() identifies primes and composites', t => {
+    t.true(chance.is_prime(2))
+    t.true(chance.is_prime(3))
+    t.false(chance.is_prime(4))
+    t.false(chance.is_prime(9))
+    t.true(chance.is_prime(17))
+    t.false(chance.is_prime(15))
+})
+
 test('prime() throws an error if min < 0', t => {
     const fn = () => chance.prime({ min: -23 })
     t.throws(fn, 'Chance: Min cannot be less than zero.')
