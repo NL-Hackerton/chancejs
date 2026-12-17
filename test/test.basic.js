@@ -588,3 +588,51 @@ test('template() cannot be undefined', t => {
 test('template() cannot be empty', t => {
     t.throws(() => chance.template(''), 'Template string is required')
 })
+
+// MersenneTwister
+// chance.mersenne_twister()
+test('mersenne_twister() supports init_by_array()', t => {
+    let mt = chance.mersenne_twister(12345)
+    mt.init_by_array([1, 2, 3, 4], 4)
+    let value = mt.random()
+    t.true(value >= 0)
+    t.true(value < 1)
+})
+
+test('mersenne_twister() genrand_int32() uses a default seed when uninitialized', t => {
+    let mt = chance.mersenne_twister(12345)
+    mt.mti = mt.N + 1
+    let value = mt.genrand_int32()
+    t.is(typeof value, 'number')
+    t.true(value >= 0)
+    t.true(value <= 4294967295)
+})
+
+test('mersenne_twister() genrand_int31() returns a 31-bit integer', t => {
+    let mt = chance.mersenne_twister(12345)
+    let value = mt.genrand_int31()
+    t.is(typeof value, 'number')
+    t.true(value >= 0)
+    t.true(value <= 2147483647)
+})
+
+test('mersenne_twister() genrand_real1() returns a real in [0,1]', t => {
+    let mt = chance.mersenne_twister(12345)
+    let value = mt.genrand_real1()
+    t.true(value >= 0)
+    t.true(value <= 1)
+})
+
+test('mersenne_twister() genrand_real3() returns a real in (0,1)', t => {
+    let mt = chance.mersenne_twister(12345)
+    let value = mt.genrand_real3()
+    t.true(value > 0)
+    t.true(value < 1)
+})
+
+test('mersenne_twister() genrand_res53() returns a real with 53-bit resolution', t => {
+    let mt = chance.mersenne_twister(12345)
+    let value = mt.genrand_res53()
+    t.true(value >= 0)
+    t.true(value < 1)
+})
